@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPWR Rollkoll – vad gäller för ditt företag?</title>
+<style>
+:root{--ink:#1d2a2f;--muted:#5b6b70;--accent:#1f7a5a;--bg:#f6f4ef;--card:#fff;--warn:#a5631a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.6rem;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 20px}
+.q{background:var(--card);border-radius:12px;padding:16px;margin:0 0 12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.q h2{font-size:1rem;margin:0 0 10px}
+.q .hint{font-size:.85rem;color:var(--muted);margin:-6px 0 10px}
+label{display:block;padding:8px 10px;border:1px solid #dcd8cf;border-radius:8px;margin:6px 0;cursor:pointer}
+label:has(input:checked){border-color:var(--accent);background:#eaf5f0}
+input{margin-right:8px}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:1rem;font-weight:600;cursor:pointer;margin-top:8px}
+#out{display:none;margin-top:20px}
+.res{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:12px}
+.res h3{margin:0 0 6px;font-size:1.05rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:#eaf5f0;color:var(--accent);margin-bottom:8px}
+.tag.warn{background:#fbf0e3;color:var(--warn)}
+.price{font-size:1.4rem;font-weight:700;margin:6px 0}
+.price small{font-size:.85rem;font-weight:400;color:var(--muted)}
+ul{margin:6px 0 0;padding-left:20px}
+.fine{font-size:.8rem;color:var(--muted);margin-top:16px}
+.err{color:#b3261e;font-weight:600;display:none;margin-top:8px}
+.contact{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.contact input[type=text],.contact input[type=email],.contact input[type=tel]{display:block;width:100%;padding:10px;border:1px solid #dcd8cf;border-radius:8px;margin:6px 0;font-size:1rem}
+.contact label.c{border:0;padding:4px 0;font-size:.9rem}
+#thanks{display:none;font-weight:600;color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<h1>PPWR Rollkoll</h1>
+<p class="lead">Fem minuter. Se om du är producent enligt EU:s nya förpackningsregler, vilka förpackningar som räknas på dig och vad nästa steg är.</p>
+
+<p class="lead" style="margin-top:-12px"><a href="/role-check/">In English</a></p>
+<form id="f">
+<div class="q"><h2>1. Hur många anställda har företaget?</h2>
+<label><input type="radio" name="staff" value="micro">Färre än 10</label>
+<label><input type="radio" name="staff" value="small">10–49</label>
+<label><input type="radio" name="staff" value="large">50 eller fler</label></div>
+
+<div class="q"><h2>2. Omsätter företaget högst 2 miljoner euro per år?</h2>
+<p class="hint">Ungefär 22 miljoner kronor.</p>
+<label><input type="radio" name="turn" value="yes">Ja</label>
+<label><input type="radio" name="turn" value="no">Nej</label>
+<label><input type="radio" name="turn" value="unk">Vet inte</label></div>
+
+<div class="q"><h2>3. Varifrån köper du varorna eller förpackningarna?</h2>
+<p class="hint">Välj det som gäller för det mesta.</p>
+<label><input type="radio" name="src" value="se">Från svenska leverantörer</label>
+<label><input type="radio" name="src" value="eu">Från andra EU-länder</label>
+<label><input type="radio" name="src" value="noneu">Från länder utanför EU</label>
+<label><input type="radio" name="src" value="own">Vi tillverkar och packar själva</label>
+<label><input type="radio" name="src" value="unk">Vet inte / blandat</label></div>
+
+<div class="q"><h2>4. Står ditt namn, logga eller din etikett på någon förpackning?</h2>
+<p class="hint">Även en klisterlapp på en neutral kartong räknas.</p>
+<label><input type="radio" name="brand" value="yes">Ja</label>
+<label><input type="radio" name="brand" value="no">Nej, allt är neutralt</label>
+<label><input type="radio" name="brand" value="unk">Vet inte</label></div>
+
+<div class="q"><h2>5. Skickar du paket till kunder?</h2>
+<label><input type="radio" name="ship" value="plain">Ja, i neutrala kartonger från leverantör</label>
+<label><input type="radio" name="ship" value="branded">Ja, i kartonger med vår logga</label>
+<label><input type="radio" name="ship" value="no">Nej</label></div>
+
+<div class="q"><h2>6. Ungefär hur mycket förpackning hanterar ni per år?</h2>
+<label><input type="radio" name="kg" value="lt1">Under 1 ton</label>
+<label><input type="radio" name="kg" value="1to10">1–10 ton</label>
+<label><input type="radio" name="kg" value="gt10">Över 10 ton</label>
+<label><input type="radio" name="kg" value="unk">Vet inte</label></div>
+
+<div class="q"><h2>7. Säljer du till kunder i andra EU-länder?</h2>
+<label><input type="radio" name="eu" value="yes">Ja</label>
+<label><input type="radio" name="eu" value="no">Nej, bara Sverige</label></div>
+
+<button type="submit">Visa mitt resultat</button>
+<p class="err" id="err">Svara på alla sju frågorna.</p>
+</form>
+
+<div id="out"></div>
+<div class="contact" id="contact" style="display:none">
+<h3 style="margin:0 0 6px">Vill du prata med någon om ditt resultat?</h3>
+<p style="margin:0 0 10px">Helt frivilligt. Lämna dina uppgifter så hör någon med PPWR-kunskap av sig en gång, går igenom ditt svar och svarar på frågor. Inget säljsamtal och ingen uppföljning om du inte vill.</p>
+<form id="cf">
+<input type="text" name="name" placeholder="Namn" required>
+<input type="text" name="company" placeholder="Företag">
+<input type="email" name="email" placeholder="E-post" required>
+<input type="tel" name="phone" placeholder="Telefon (frivilligt)">
+<label class="c"><input type="checkbox" name="ok" required>Ja, ni får kontakta mig om mitt resultat. Uppgifterna används bara till det och raderas inom 90 dagar om vi inte gör affärer.</label>
+<button type="submit">Ja, kontakta mig</button>
+</form>
+<p id="thanks">Tack! Vi hör av oss inom två arbetsdagar.</p>
+<p class="fine" style="margin-top:8px">Du kan lika gärna låta bli. Resultatet ovan är ditt ändå.</p>
+</div>
+
+
+<p class="fine">Rollkollen är ett verktyg, inte juridisk rådgivning. Ansvaret mot Naturvårdsverket och ditt insamlingssystem ligger kvar hos företaget. Bygger på EU-förordning 2025/40 (PPWR) och kommissionens faktablad för småföretag, oktober 2026.</p>
+</main>
+
+<script>
+const PLANS={
+  lt1:{name:"Liten",range:"under 1 ton"},
+  "1to10":{name:"Mellan",range:"1–10 ton"},
+  gt10:{name:"Stor",range:"över 10 ton"}
+};
+const fmt=n=>n.toLocaleString("sv-SE")+" kr";
+
+function assess(a){
+  const micro=a.staff==="micro" && a.turn==="yes";
+  const reasons=[], unknowns=[];
+  let producer=false, maybe=false;
+
+  if(a.brand==="yes"||a.ship==="branded"){producer=true;reasons.push("Ditt namn eller din logga på en förpackning gör dig till tillverkare av den förpackningen.");}
+  if(a.src==="eu"||a.src==="noneu"){producer=true;reasons.push("Du för in förpackade varor till Sverige. Den som först tillhandahåller förpackningen på svenska marknaden är producent.");}
+  if(a.src==="own"){producer=true;reasons.push("Du packar själv, så förpackningarna du fyller räknas på dig.");}
+  if(a.ship==="plain"&&!producer){maybe=true;reasons.push("Neutrala skickkartonger från leverantör räknas troligen på leverantören, inte på dig. Be om en skriftlig bekräftelse. Tills du har den räknar vi dem på dig.");}
+  if(a.src==="unk"){unknowns.push("var varorna kommer ifrån");}
+  if(a.brand==="unk"){unknowns.push("om ditt namn finns på någon förpackning");}
+  if(a.turn==="unk"&&a.staff==="micro"){unknowns.push("omsättningen");}
+
+  let role, tag, tagClass="";
+  if(producer){role="Du är troligen producent";tag="Producent";}
+  else if(unknowns.length){role="Det går inte att avgöra än";tag="Oklart";tagClass="warn";}
+  else if(maybe){role="Du är troligen inte producent för skickkartongerna";tag="Troligen inte producent";tagClass="warn";}
+  else{role="Du verkar inte vara producent";tag="Inte producent";}
+
+  const notes=[];
+  if(micro) notes.push("Mikroföretag (under 10 anställda, högst 2 miljoner euro) slipper inte producentansvaret. Lättnaden gäller bara vissa dokumentkrav och återanvändningsmål.");
+  if(a.eu==="yes") notes.push("Du säljer till andra EU-länder. Där kan du vara producent i varje land du skickar till. Landstillägg kommer.");
+
+  // recommendation
+  let rec;
+  if(producer){
+    const k=a.kg==="unk"?"lt1":a.kg, p=PLANS[k];
+    rec={title:"Årsplan "+p.name,price:0,contact:true,why:a.kg==="unk"
+      ?"Du vet inte mängden än. Börja med Liten, så mäter registret upp den åt dig och vi flyttar planen om det behövs."
+      :"Du hanterar "+p.range+" förpackning per år.",
+      items:["Förpackningsregister med kilo per material","Siffror klara för rapporten till Naturvårdsverket (31 mars) och till NPA eller TMR","Färdiga brev till leverantörer om vikt och material","Bevakning när reglerna ändras för ditt fall","Påminnelser före varje deadline"],
+      founding:false};
+  } else if(unknowns.length||maybe){
+    rec={title:"Mejlfråga",price:695,why:"Ett skriftligt svar på ditt fall inom 3 arbetsdagar, plus en följdfråga. Hela beloppet dras av om du tecknar en årsplan inom 30 dagar.",
+      items:["Behöver du fler svar: 3 frågor för 1 690 kr"]};
+  } else {
+    rec={title:"Inget att köpa just nu",price:0,why:"Spara resultatet. Be dina leverantörer bekräfta skriftligt att de är producent för förpackningarna. Gör om rollkollen om du börjar importera eller sätter din logga på något.",items:[]};
+  }
+  return {role,tag,tagClass,reasons,unknowns,notes,rec};
+}
+
+document.getElementById("f").addEventListener("submit",e=>{
+  e.preventDefault();
+  const fd=new FormData(e.target), a={};
+  for(const k of ["staff","turn","src","brand","ship","kg","eu"]){a[k]=fd.get(k);}
+  if(Object.values(a).some(v=>!v)){document.getElementById("err").style.display="block";return;}
+  document.getElementById("err").style.display="none";
+  const r=assess(a), o=document.getElementById("out");
+  let h=`<div class="res"><span class="tag ${r.tagClass}">${r.tag}</span><h3>${r.role}</h3><ul>${r.reasons.map(x=>`<li>${x}</li>`).join("")}`;
+  if(r.unknowns.length) h+=`<li>Vi behöver veta ${r.unknowns.join(", ")}.</li>`;
+  h+=`</ul>${r.notes.length?`<ul>${r.notes.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</div>`;
+  h+=`<div class="res"><span class="tag">Rekommendation</span><h3>${r.rec.title}</h3>`;
+  if(r.rec.price){
+    h+=`<div class="price">${fmt(r.rec.price)} <small>exkl. moms</small></div>`;
+  }
+  if(r.rec.contact) h+=`<div class="price">Pris: kontakta oss</div><p class="fine">Pris efter ett kort samtal. Kontakta oss nedan.</p>`;
+  h+=`<p>${r.rec.why}</p>${r.rec.items.length?`<ul>${r.rec.items.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}`;
+  h+=`</div>`;
+  o.innerHTML=h;o.style.display="block";window._last={a,r};document.getElementById("contact").style.display="block";o.scrollIntoView({behavior:"smooth"});
+});
+
+const CONTACT_TO="kai@mediahiveab.com";
+document.getElementById("cf").addEventListener("submit",e=>{
+  e.preventDefault();
+  const fd=new FormData(e.target), L=window._last||{};
+  const body=["Namn: "+fd.get("name"),"Företag: "+(fd.get("company")||"-"),"E-post: "+fd.get("email"),"Telefon: "+(fd.get("phone")||"-"),"Samtycke: ja","","Resultat: "+(L.r?L.r.tag+" / "+L.r.rec.title:"-"),"Svar: "+JSON.stringify(L.a||{})].join("\n");
+  location.href="mailto:"+CONTACT_TO+"?subject="+encodeURIComponent("Rollkoll: kontaktönskan")+"&body="+encodeURIComponent(body);
+  e.target.style.display="none";document.getElementById("thanks").style.display="block";
+});
+</script>
+</body>
+</html>

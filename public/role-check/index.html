@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PPWR Role Check – what applies to your business?</title>
+<style>
+:root{--ink:#1d2a2f;--muted:#5b6b70;--accent:#1f7a5a;--bg:#f6f4ef;--card:#fff;--warn:#a5631a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+main{max-width:640px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.6rem;margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 20px}
+.q{background:var(--card);border-radius:12px;padding:16px;margin:0 0 12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.q h2{font-size:1rem;margin:0 0 10px}
+.q .hint{font-size:.85rem;color:var(--muted);margin:-6px 0 10px}
+label{display:block;padding:8px 10px;border:1px solid #dcd8cf;border-radius:8px;margin:6px 0;cursor:pointer}
+label:has(input:checked){border-color:var(--accent);background:#eaf5f0}
+input{margin-right:8px}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-size:1rem;font-weight:600;cursor:pointer;margin-top:8px}
+#out{display:none;margin-top:20px}
+.res{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:12px}
+.res h3{margin:0 0 6px;font-size:1.05rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:#eaf5f0;color:var(--accent);margin-bottom:8px}
+.tag.warn{background:#fbf0e3;color:var(--warn)}
+.price{font-size:1.4rem;font-weight:700;margin:6px 0}
+.price small{font-size:.85rem;font-weight:400;color:var(--muted)}
+ul{margin:6px 0 0;padding-left:20px}
+.fine{font-size:.8rem;color:var(--muted);margin-top:16px}
+.err{color:#b3261e;font-weight:600;display:none;margin-top:8px}
+.contact{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.contact input[type=text],.contact input[type=email],.contact input[type=tel]{display:block;width:100%;padding:10px;border:1px solid #dcd8cf;border-radius:8px;margin:6px 0;font-size:1rem}
+.contact label.c{border:0;padding:4px 0;font-size:.9rem}
+#thanks{display:none;font-weight:600;color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<h1>PPWR Role Check</h1>
+<p class="lead">Five minutes. Find out whether you are a producer under the EU's new packaging rules, which packaging counts on you, and what to do next.</p>
+
+<p class="lead" style="margin-top:-12px"><a href="/rollkoll/">På svenska</a></p>
+<form id="f">
+<div class="q"><h2>1. How many people does the company employ?</h2>
+<label><input type="radio" name="staff" value="micro">Fewer than 10</label>
+<label><input type="radio" name="staff" value="small">10–49</label>
+<label><input type="radio" name="staff" value="large">50 or more</label></div>
+
+<div class="q"><h2>2. Is annual turnover EUR 2 million or less?</h2>
+<p class="hint">For Swedish companies, about SEK 22 million.</p>
+<label><input type="radio" name="turn" value="yes">Yes</label>
+<label><input type="radio" name="turn" value="no">No</label>
+<label><input type="radio" name="turn" value="unk">Don't know</label></div>
+
+<div class="q"><h2>3. Where do you buy your goods or packaging from?</h2>
+<p class="hint">Pick what applies to most of it.</p>
+<label><input type="radio" name="src" value="se">From suppliers in your own country</label>
+<label><input type="radio" name="src" value="eu">From other EU countries</label>
+<label><input type="radio" name="src" value="noneu">From outside the EU</label>
+<label><input type="radio" name="src" value="own">We make and pack ourselves</label>
+<label><input type="radio" name="src" value="unk">Don't know / mixed</label></div>
+
+<div class="q"><h2>4. Is your name, logo or label on any packaging?</h2>
+<p class="hint">Even a sticker on a plain box counts.</p>
+<label><input type="radio" name="brand" value="yes">Yes</label>
+<label><input type="radio" name="brand" value="no">No, everything is plain</label>
+<label><input type="radio" name="brand" value="unk">Don't know</label></div>
+
+<div class="q"><h2>5. Do you ship parcels to customers?</h2>
+<label><input type="radio" name="ship" value="plain">Yes, in plain boxes from a supplier</label>
+<label><input type="radio" name="ship" value="branded">Yes, in boxes with our logo</label>
+<label><input type="radio" name="ship" value="no">No</label></div>
+
+<div class="q"><h2>6. Roughly how much packaging do you handle per year?</h2>
+<label><input type="radio" name="kg" value="lt1">Under 1 tonne</label>
+<label><input type="radio" name="kg" value="1to10">1–10 tonnes</label>
+<label><input type="radio" name="kg" value="gt10">Over 10 tonnes</label>
+<label><input type="radio" name="kg" value="unk">Don't know</label></div>
+
+<div class="q"><h2>7. Do you sell to customers in other EU countries?</h2>
+<label><input type="radio" name="eu" value="yes">Yes</label>
+<label><input type="radio" name="eu" value="no">No, only my own country</label></div>
+
+<button type="submit">Show my result</button>
+<p class="err" id="err">Please answer all seven questions.</p>
+</form>
+
+<div id="out"></div>
+<div class="contact" id="contact" style="display:none">
+<h3 style="margin:0 0 6px">Want to talk your result through?</h3>
+<p style="margin:0 0 10px">Entirely optional. Leave your details and someone who knows PPWR will get in touch once, go through your answers and take your questions. No sales call, and no follow-ups unless you want them.</p>
+<form id="cf">
+<input type="text" name="name" placeholder="Name" required>
+<input type="text" name="company" placeholder="Company">
+<input type="email" name="email" placeholder="Email" required>
+<input type="tel" name="phone" placeholder="Phone (optional)">
+<label class="c"><input type="checkbox" name="ok" required>Yes, you may contact me about my result. My details are used only for that and deleted within 90 days if we don't do business.</label>
+<button type="submit">Yes, contact me</button>
+</form>
+<p id="thanks">Thanks! We'll be in touch within two working days.</p>
+<p class="fine" style="margin-top:8px">Skipping this is fine too. Your result is yours either way.</p>
+</div>
+
+
+<p class="fine">The role check is a tool, not legal advice. Responsibility towards your national authority and your producer responsibility organisation stays with your company. Based on EU Regulation 2025/40 (PPWR) and the Commission's factsheet for small businesses, October 2026.</p>
+</main>
+
+<script>
+const PLANS={
+  lt1:{name:"Liten",range:"under 1 tonne"},
+  "1to10":{name:"Mellan",range:"1–10 tonnes"},
+  gt10:{name:"Stor",range:"over 10 tonnes"}
+};
+const fmt=n=>n.toLocaleString("en-GB")+" kr";
+
+function assess(a){
+  const micro=a.staff==="micro" && a.turn==="yes";
+  const reasons=[], unknowns=[];
+  let producer=false, maybe=false;
+
+  if(a.brand==="yes"||a.ship==="branded"){producer=true;reasons.push("Your name or logo on a package makes you the manufacturer of that package.");}
+  if(a.src==="eu"||a.src==="noneu"){producer=true;reasons.push("You bring packed goods into the country. Whoever first makes the packaging available on that market is the producer.");}
+  if(a.src==="own"){producer=true;reasons.push("You pack yourself, so the packaging you fill counts on you.");}
+  if(a.ship==="plain"&&!producer){maybe=true;reasons.push("Plain shipping boxes from a supplier most likely count on the supplier, not you. Ask for written confirmation. Until you have it, we count them on you.");}
+  if(a.src==="unk"){unknowns.push("where your goods come from");}
+  if(a.brand==="unk"){unknowns.push("whether your name is on any packaging");}
+  if(a.turn==="unk"&&a.staff==="micro"){unknowns.push("your turnover");}
+
+  let role, tag, tagClass="";
+  if(producer){role="You are most likely a producer";tag="Producer";}
+  else if(unknowns.length){role="We can't tell yet";tag="Unclear";tagClass="warn";}
+  else if(maybe){role="You are most likely not the producer of the shipping boxes";tag="Most likely not a producer";tagClass="warn";}
+  else{role="You don't appear to be a producer";tag="Not a producer";}
+
+  const notes=[];
+  if(micro) notes.push("Micro-enterprises (under 10 staff, EUR 2 million or less) are not exempt from producer responsibility. The relief covers only some documentation duties and reuse targets.");
+  if(a.eu==="yes") notes.push("You sell to other EU countries. You may be the producer in each country you ship to.");
+
+  // recommendation
+  let rec;
+  if(producer){
+    const k=a.kg==="unk"?"lt1":a.kg, p=PLANS[k];
+    rec={title:"Yearly plan "+p.name,price:0,contact:true,why:a.kg==="unk"
+      ?"You don't know the amount yet. Start with Liten; the register measures it for you, and we move you up if needed."
+      :"You handle "+p.range+" of packaging a year.",
+      items:["Packaging register with kilos per material","Figures ready for your yearly producer report (Sweden: Naturvårdsverket by 31 March, plus NPA or TMR)","Ready-made letters asking suppliers for weights and materials","Alerts when the rules change for your case","Reminders before every deadline"],
+      founding:false};
+  } else if(unknowns.length||maybe){
+    rec={title:"Email question",price:695,why:"A written answer on your case within 3 working days, plus one follow-up. The full amount comes off a yearly plan taken within 30 days.",
+      items:["Need more answers: 3 questions for 1,690 kr"]};
+  } else {
+    rec={title:"Nothing to buy right now",price:0,why:"Keep this result. Ask your suppliers to confirm in writing that they are the producer of the packaging. Run the check again if you start importing or put your logo on anything.",items:[]};
+  }
+  return {role,tag,tagClass,reasons,unknowns,notes,rec};
+}
+
+document.getElementById("f").addEventListener("submit",e=>{
+  e.preventDefault();
+  const fd=new FormData(e.target), a={};
+  for(const k of ["staff","turn","src","brand","ship","kg","eu"]){a[k]=fd.get(k);}
+  if(Object.values(a).some(v=>!v)){document.getElementById("err").style.display="block";return;}
+  document.getElementById("err").style.display="none";
+  const r=assess(a), o=document.getElementById("out");
+  let h=`<div class="res"><span class="tag ${r.tagClass}">${r.tag}</span><h3>${r.role}</h3><ul>${r.reasons.map(x=>`<li>${x}</li>`).join("")}`;
+  if(r.unknowns.length) h+=`<li>We need to know ${r.unknowns.join(", ")}.</li>`;
+  h+=`</ul>${r.notes.length?`<ul>${r.notes.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</div>`;
+  h+=`<div class="res"><span class="tag">Recommendation</span><h3>${r.rec.title}</h3>`;
+  if(r.rec.price){
+    h+=`<div class="price">${fmt(r.rec.price)} <small>excl. VAT</small></div>`;
+  }
+  if(r.rec.contact) h+=`<div class="price">Price: contact us</div><p class="fine">Priced after a short call. Contact us below.</p>`;
+  h+=`<p>${r.rec.why}</p>${r.rec.items.length?`<ul>${r.rec.items.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}`;
+  h+=`</div>`;
+  o.innerHTML=h;o.style.display="block";window._last={a,r};document.getElementById("contact").style.display="block";o.scrollIntoView({behavior:"smooth"});
+});
+
+const CONTACT_TO="kai@mediahiveab.com";
+document.getElementById("cf").addEventListener("submit",e=>{
+  e.preventDefault();
+  const fd=new FormData(e.target), L=window._last||{};
+  const body=["Name: "+fd.get("name"),"Company: "+(fd.get("company")||"-"),"Email: "+fd.get("email"),"Phone: "+(fd.get("phone")||"-"),"Consent: yes","","Result: "+(L.r?L.r.tag+" / "+L.r.rec.title:"-"),"Answers: "+JSON.stringify(L.a||{})].join("\n");
+  location.href="mailto:"+CONTACT_TO+"?subject="+encodeURIComponent("Role check: contact request")+"&body="+encodeURIComponent(body);
+  e.target.style.display="none";document.getElementById("thanks").style.display="block";
+});
+</script>
+</body>
+</html>
