@@ -107,9 +107,9 @@ ul{margin:6px 0 0;padding-left:20px}
 
 <script>
 const PLANS={
-  lt1:{name:"Liten",price:1490,q:2,range:"under 1 ton"},
-  "1to10":{name:"Mellan",price:2990,q:4,range:"1–10 ton"},
-  gt10:{name:"Stor",price:5990,q:8,range:"över 10 ton"}
+  lt1:{name:"Liten",range:"under 1 ton"},
+  "1to10":{name:"Mellan",range:"1–10 ton"},
+  gt10:{name:"Stor",range:"över 10 ton"}
 };
 const fmt=n=>n.toLocaleString("sv-SE")+" kr";
 
@@ -140,11 +140,11 @@ function assess(a){
   let rec;
   if(producer){
     const k=a.kg==="unk"?"lt1":a.kg, p=PLANS[k];
-    rec={title:"Årsplan "+p.name,price:p.price,why:a.kg==="unk"
+    rec={title:"Årsplan "+p.name,price:0,contact:true,why:a.kg==="unk"
       ?"Du vet inte mängden än. Börja med Liten, så mäter registret upp den åt dig och vi flyttar planen om det behövs."
       :"Du hanterar "+p.range+" förpackning per år.",
-      items:["Förpackningsregister med kilo per material","Siffror klara för rapporten till Naturvårdsverket (31 mars) och till NPA eller TMR","Färdiga brev till leverantörer om vikt och material","Bevakning när reglerna ändras för ditt fall","Påminnelser före varje deadline",p.q+" mejlfrågor per år ingår"],
-      founding:true};
+      items:["Förpackningsregister med kilo per material","Siffror klara för rapporten till Naturvårdsverket (31 mars) och till NPA eller TMR","Färdiga brev till leverantörer om vikt och material","Bevakning när reglerna ändras för ditt fall","Påminnelser före varje deadline"],
+      founding:false};
   } else if(unknowns.length||maybe){
     rec={title:"Mejlfråga",price:695,why:"Ett skriftligt svar på ditt fall inom 3 arbetsdagar, plus en följdfråga. Hela beloppet dras av om du tecknar en årsplan inom 30 dagar.",
       items:["Behöver du fler svar: 3 frågor för 1 690 kr"]};
@@ -166,12 +166,10 @@ document.getElementById("f").addEventListener("submit",e=>{
   h+=`</ul>${r.notes.length?`<ul>${r.notes.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</div>`;
   h+=`<div class="res"><span class="tag">Rekommendation</span><h3>${r.rec.title}</h3>`;
   if(r.rec.price){
-    h+= r.rec.founding
-      ?`<div class="price">${fmt(r.rec.price/2)} <small>första året, med grundarpris, därefter ${fmt(r.rec.price)}/år, exkl. moms</small></div>`
-      :`<div class="price">${fmt(r.rec.price)} <small>exkl. moms</small></div>`;
+    h+=`<div class="price">${fmt(r.rec.price)} <small>exkl. moms</small></div>`;
   }
+  if(r.rec.contact) h+=`<div class="price">Pris: kontakta oss</div><p class="fine">Pris efter ett kort samtal. Kontakta oss nedan.</p>`;
   h+=`<p>${r.rec.why}</p>${r.rec.items.length?`<ul>${r.rec.items.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}`;
-  if(r.rec.founding) h+=`<p class="fine">Grundarpris gäller till 31 januari 2027. 30 dagars pengarna tillbaka.</p>`;
   h+=`</div>`;
   o.innerHTML=h;o.style.display="block";window._last={a,r};document.getElementById("contact").style.display="block";o.scrollIntoView({behavior:"smooth"});
 });

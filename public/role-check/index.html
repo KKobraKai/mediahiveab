@@ -107,9 +107,9 @@ ul{margin:6px 0 0;padding-left:20px}
 
 <script>
 const PLANS={
-  lt1:{name:"Liten",price:1490,q:2,range:"under 1 tonne"},
-  "1to10":{name:"Mellan",price:2990,q:4,range:"1–10 tonnes"},
-  gt10:{name:"Stor",price:5990,q:8,range:"over 10 tonnes"}
+  lt1:{name:"Liten",range:"under 1 tonne"},
+  "1to10":{name:"Mellan",range:"1–10 tonnes"},
+  gt10:{name:"Stor",range:"over 10 tonnes"}
 };
 const fmt=n=>n.toLocaleString("en-GB")+" kr";
 
@@ -140,11 +140,11 @@ function assess(a){
   let rec;
   if(producer){
     const k=a.kg==="unk"?"lt1":a.kg, p=PLANS[k];
-    rec={title:"Yearly plan "+p.name,price:p.price,why:a.kg==="unk"
+    rec={title:"Yearly plan "+p.name,price:0,contact:true,why:a.kg==="unk"
       ?"You don't know the amount yet. Start with Liten; the register measures it for you, and we move you up if needed."
       :"You handle "+p.range+" of packaging a year.",
-      items:["Packaging register with kilos per material","Figures ready for your yearly producer report (Sweden: Naturvårdsverket by 31 March, plus NPA or TMR)","Ready-made letters asking suppliers for weights and materials","Alerts when the rules change for your case","Reminders before every deadline",p.q+" email questions a year included"],
-      founding:true};
+      items:["Packaging register with kilos per material","Figures ready for your yearly producer report (Sweden: Naturvårdsverket by 31 March, plus NPA or TMR)","Ready-made letters asking suppliers for weights and materials","Alerts when the rules change for your case","Reminders before every deadline"],
+      founding:false};
   } else if(unknowns.length||maybe){
     rec={title:"Email question",price:695,why:"A written answer on your case within 3 working days, plus one follow-up. The full amount comes off a yearly plan taken within 30 days.",
       items:["Need more answers: 3 questions for 1,690 kr"]};
@@ -166,12 +166,10 @@ document.getElementById("f").addEventListener("submit",e=>{
   h+=`</ul>${r.notes.length?`<ul>${r.notes.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</div>`;
   h+=`<div class="res"><span class="tag">Recommendation</span><h3>${r.rec.title}</h3>`;
   if(r.rec.price){
-    h+= r.rec.founding
-      ?`<div class="price">${fmt(r.rec.price/2)} <small>first year at founding price, then ${fmt(r.rec.price)}/year, excl. VAT</small></div>`
-      :`<div class="price">${fmt(r.rec.price)} <small>excl. VAT</small></div>`;
+    h+=`<div class="price">${fmt(r.rec.price)} <small>excl. VAT</small></div>`;
   }
+  if(r.rec.contact) h+=`<div class="price">Price: contact us</div><p class="fine">Priced after a short call. Contact us below.</p>`;
   h+=`<p>${r.rec.why}</p>${r.rec.items.length?`<ul>${r.rec.items.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}`;
-  if(r.rec.founding) h+=`<p class="fine">Founding price until 31 January 2027. 30-day money back. Plans currently cover Sweden.</p>`;
   h+=`</div>`;
   o.innerHTML=h;o.style.display="block";window._last={a,r};document.getElementById("contact").style.display="block";o.scrollIntoView({behavior:"smooth"});
 });
