@@ -159,6 +159,45 @@
     .player{position:relative;border-radius:var(--radius);overflow:hidden;background:#000;box-shadow:0 18px 50px rgba(0,0,0,.45);aspect-ratio:16/9}
     .player video{display:block;width:100%;height:100%;background:#000}
     .film-hero .ctas{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+    /* film player: own controls, small corner button, nothing over the center of the frame */
+    .player video{object-fit:contain}
+    .player .pc-shade{position:absolute;left:0;right:0;bottom:0;height:38%;max-height:120px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.62));pointer-events:none;transition:opacity .25s}
+    .player .pc{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:.5rem;padding:.45rem .6rem calc(.45rem + env(safe-area-inset-bottom,0px));color:#fff;font-size:.82rem;font-variant-numeric:tabular-nums;transition:opacity .25s}
+    .player .pc[hidden]{display:none}
+    .pc-btn{flex:0 0 auto;display:inline-grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .pc-btn:hover{background:rgba(255,255,255,.14)}
+    .pc-btn svg{width:22px;height:22px;fill:currentColor}
+    .pc-btn .i-pause,.pc-btn .i-replay,.pc-btn .i-muted,.pc-btn .i-fs-exit{display:none}
+    .player.is-playing .pc-play .i-play{display:none}.player.is-playing .pc-play .i-pause{display:block}
+    .player.is-ended .pc-play .i-play{display:none}.player.is-ended .pc-play .i-replay{display:block}
+    .player.is-muted .pc-mute .i-vol{display:none}.player.is-muted .pc-mute .i-muted{display:block}
+    .player.is-fs .pc-fs .i-fs{display:none}.player.is-fs .pc-fs .i-fs-exit{display:block}
+    .pc-time{flex:0 0 auto;white-space:nowrap;opacity:.92}
+    .pc-range{-webkit-appearance:none;appearance:none;margin:0;height:28px;background:transparent;cursor:pointer;--p:0%;--b:0%}
+    .pc-seek{flex:1 1 auto;min-width:60px}
+    .pc-vol{flex:0 0 72px;width:72px}
+    .pc-range::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--accent) var(--p),rgba(255,255,255,.55) var(--p),rgba(255,255,255,.55) var(--b),rgba(255,255,255,.25) var(--b))}
+    .pc-range::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--accent) var(--p),rgba(255,255,255,.55) var(--p),rgba(255,255,255,.55) var(--b),rgba(255,255,255,.25) var(--b))}
+    .pc-range::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border-radius:50%;background:#fff;border:0;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+    .pc-range::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:0}
+    .pc-play{order:10}
+    .pc-play-label{display:none}
+    /* before the first play and after the end: only the small corner button, last frame clean */
+    .player.is-idle .pc>:not(.pc-play),.player.is-ended .pc>:not(.pc-play){display:none}
+    .player.is-idle .pc-shade,.player.is-ended .pc-shade{opacity:0}
+    .player.is-idle .pc,.player.is-ended .pc{justify-content:flex-end;padding:.75rem calc(.75rem + env(safe-area-inset-right,0px)) calc(.75rem + env(safe-area-inset-bottom,0px)) .75rem}
+    .player.is-idle .pc-play,.player.is-ended .pc-play{width:auto;height:36px;border-radius:999px;padding:0 .9rem 0 .6rem;gap:.35rem;display:inline-flex;align-items:center;background:rgba(14,26,43,.72);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font:600 .85rem/1 Inter,system-ui,sans-serif}
+    .player.is-idle .pc-play:hover,.player.is-ended .pc-play:hover{background:rgba(14,26,43,.9)}
+    .player.is-idle .pc-play svg,.player.is-ended .pc-play svg{width:18px;height:18px}
+    .player.is-idle .pc-play-label,.player.is-ended .pc-play-label{display:inline}
+    .player.ui-hidden{cursor:none}
+    .player.ui-hidden .pc,.player.ui-hidden .pc-shade{opacity:0;pointer-events:none}
+    .player.is-fs,.player.is-pseudo-fs{border-radius:0;aspect-ratio:auto;width:100%;height:100%;box-shadow:none}
+    .player.is-pseudo-fs{position:fixed;inset:0;z-index:1000;height:100vh;height:100dvh}
+    .player.is-fs .pc,.player.is-pseudo-fs .pc{padding-left:calc(.6rem + env(safe-area-inset-left,0px));padding-right:calc(.6rem + env(safe-area-inset-right,0px))}
+    html.mh-noscroll,html.mh-noscroll body{overflow:hidden}
+    @media (hover:none){.pc-vol{display:none}.pc-btn:hover{background:transparent}}
+    @media (max-width:420px){.pc-time .pc-dur-wrap{display:none}}
     .contact-card{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center}
     .contact-card h2{margin:0 0 .2rem;color:var(--ink);font-size:1.5rem;letter-spacing:-.01em}
     .contact-card .org{margin:0 0 1rem;color:var(--accent-2);font-weight:600}
@@ -208,11 +247,31 @@
           <span class="en">A short film by Mediahive about how AI can help you where you are: in your own work, with the tools you already have, one step at a time.</span>
         </p>
         <p class="note"><span class="sv">Filmen är på engelska · 4:02</span><span class="en">In English · 4:02</span></p>
-        <div class="player">
-          <video id="film" controls playsinline preload="metadata" poster="/film/ai-where-you-are-poster.jpg" width="1280" height="720">
+        <div class="player" id="player">
+          <video id="film" controls playsinline webkit-playsinline preload="metadata" poster="/film/ai-where-you-are-poster.jpg" width="1280" height="720">
             <source src="/film/ai-where-you-are.mp4" type="video/mp4">
             <p><a href="/film/ai-where-you-are.mp4">AI Where You Are (MP4)</a></p>
           </video>
+          <div class="pc-shade" aria-hidden="true"></div>
+          <div class="pc" id="pc" role="group" aria-label="Filmspelare" hidden>
+            <button type="button" class="pc-btn pc-play" id="pc-play" aria-label="Spela filmen">
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+              <svg class="i-replay" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7.5 6.5 12 11V7.5a5.5 5.5 0 1 1-5.5 5.5H4a8 8 0 1 0 8-8z"/></svg>
+              <span class="pc-play-label" id="pc-play-label">Spela filmen</span>
+            </button>
+            <span class="pc-time" aria-hidden="true"><span id="pc-cur">0:00</span><span class="pc-dur-wrap"> / <span id="pc-dur">4:02</span></span></span>
+            <input class="pc-range pc-seek" id="pc-seek" type="range" min="0" max="241.6" step="0.1" value="0" aria-label="Spola i filmen">
+            <button type="button" class="pc-btn pc-mute" id="pc-mute" aria-label="Stäng av ljudet">
+              <svg class="i-vol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 8.2a5 5 0 0 1 0 7.6l-1.1-1.1a3.5 3.5 0 0 0 0-5.4zM17.7 6a8 8 0 0 1 0 12l-1.1-1.1a6.5 6.5 0 0 0 0-9.8z"/></svg>
+              <svg class="i-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15 9.6l1.1-1.1 2.4 2.4 2.4-2.4L22 9.6 19.6 12l2.4 2.4-1.1 1.1-2.4-2.4-2.4 2.4-1.1-1.1 2.4-2.4z"/></svg>
+            </button>
+            <input class="pc-range pc-vol" id="pc-vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volym">
+            <button type="button" class="pc-btn pc-fs" id="pc-fs" aria-label="Helskärm">
+              <svg class="i-fs" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg>
+              <svg class="i-fs-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h2v6H4V8h4zM14 4h2v4h4v2h-6zM4 14h6v6H8v-4H4zM14 14h6v2h-4v4h-2z"/></svg>
+            </button>
+          </div>
         </div>
         <div class="ctas">
           <a class="btn btn-accent" href="#kontakt"><span class="sv">Var kan AI hjälpa ditt företag? Hör av dig.</span><span class="en">Where could AI help your business? Let's talk.</span></a>
@@ -287,6 +346,166 @@
       var saved = null; try { saved = localStorage.getItem("mh-lang"); } catch (e) {}
       if (saved === "en" || saved === "sv") setLang(saved);
       else if (navigator.language && navigator.language.toLowerCase().indexOf("sv") !== 0) setLang("en");
+    })();
+  </script>
+  <script>
+    /* Film player: the page's own controls instead of the browser's, so no big centered play button
+       covers the end card (QR, mediahiveab.com/film, contact). Fullscreen goes on the wrapper, not the video. */
+    (function () {
+      var player = document.getElementById("player"), v = document.getElementById("film");
+      if (!player || !v || !v.addEventListener) return;
+      var pc = document.getElementById("pc"), bPlay = document.getElementById("pc-play"), lPlay = document.getElementById("pc-play-label");
+      var bMute = document.getElementById("pc-mute"), bFs = document.getElementById("pc-fs");
+      var seek = document.getElementById("pc-seek"), vol = document.getElementById("pc-vol");
+      var cur = document.getElementById("pc-cur"), dur = document.getElementById("pc-dur");
+      var root = document.documentElement;
+      var T = {
+        sv: { group: "Filmspelare", playFilm: "Spela filmen", playShort: "Spela filmen", play: "Spela", pause: "Pausa", replay: "Spela filmen igen", replayShort: "Se igen", mute: "Stäng av ljudet", unmute: "Slå på ljudet", vol: "Volym", seek: "Spola i filmen", fs: "Helskärm", fsExit: "Avsluta helskärm", of: "av" },
+        en: { group: "Film player", playFilm: "Play the film", playShort: "Play film", play: "Play", pause: "Pause", replay: "Play the film again", replayShort: "Watch again", mute: "Mute", unmute: "Unmute", vol: "Volume", seek: "Seek", fs: "Full screen", fsExit: "Exit full screen", of: "of" }
+      };
+      function t() { return T[root.getAttribute("lang") === "en" ? "en" : "sv"]; }
+      function fmt(s) { s = Math.max(0, Math.floor(s || 0)); var m = Math.floor(s / 60), r = s % 60; return m + ":" + (r < 10 ? "0" : "") + r; }
+      function has(c) { return player.classList.contains(c); }
+      function set(c, on) { player.classList.toggle(c, !!on); }
+
+      // Native controls only stay when this script cannot run; from here on the page draws its own.
+      v.controls = false; v.removeAttribute("controls");
+      try { v.disableRemotePlayback = true; } catch (e) {}
+      v.setAttribute("disableremoteplayback", "");
+      pc.hidden = false;
+      set("is-idle", true);
+
+      var dragging = false, hideTimer = null, lastPointer = "mouse", lastKeyboard = false;
+
+      function duration() { return isFinite(v.duration) && v.duration > 0 ? v.duration : parseFloat(seek.max) || 0; }
+      function paintSeek() {
+        var d = duration(), c = dragging ? parseFloat(seek.value) : v.currentTime, b = 0;
+        try { for (var i = 0; i < v.buffered.length; i++) if (v.buffered.start(i) <= c + 0.5) b = Math.max(b, v.buffered.end(i)); } catch (e) {}
+        if (!dragging) seek.value = c;
+        seek.style.setProperty("--p", (d ? c / d * 100 : 0) + "%");
+        seek.style.setProperty("--b", (d ? Math.max(c, b) / d * 100 : 0) + "%");
+        cur.textContent = fmt(c);
+        seek.setAttribute("aria-valuetext", fmt(c) + " " + t().of + " " + fmt(d));
+      }
+      function paintVol() {
+        var muted = v.muted || v.volume === 0;
+        set("is-muted", muted);
+        vol.value = v.muted ? 0 : v.volume;
+        vol.style.setProperty("--p", (v.muted ? 0 : v.volume * 100) + "%");
+        vol.style.setProperty("--b", (v.muted ? 0 : v.volume * 100) + "%");
+        bMute.setAttribute("aria-label", muted ? t().unmute : t().mute);
+      }
+      function isFs() { return !!(document.fullscreenElement === player || document.webkitFullscreenElement === player || has("is-pseudo-fs")); }
+      function labels() {
+        var L = t(), playing = has("is-playing"), ended = has("is-ended"), idle = has("is-idle");
+        bPlay.setAttribute("aria-label", ended ? L.replay : playing ? L.pause : idle ? L.playFilm : L.play);
+        lPlay.textContent = ended ? L.replayShort : L.playShort;
+        bFs.setAttribute("aria-label", isFs() ? L.fsExit : L.fs);
+        pc.setAttribute("aria-label", L.group);
+        seek.setAttribute("aria-label", L.seek);
+        vol.setAttribute("aria-label", L.vol);
+        paintVol(); paintSeek();
+      }
+
+      function showUI() {
+        set("ui-hidden", false);
+        clearTimeout(hideTimer);
+        if (has("is-playing")) hideTimer = setTimeout(function () {
+          if (dragging || !has("is-playing")) return;
+          if (lastKeyboard && pc.contains(document.activeElement)) return;
+          set("ui-hidden", true);
+        }, 2600);
+      }
+
+      function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      function toggle() { if (v.paused || v.ended) play(); else v.pause(); }
+
+      v.addEventListener("play", function () { set("is-idle", false); set("is-ended", false); set("is-playing", true); labels(); showUI(); loop(); });
+      v.addEventListener("pause", function () { set("is-playing", false); labels(); showUI(); });
+      v.addEventListener("ended", function () { set("is-playing", false); set("is-ended", true); set("ui-hidden", false); clearTimeout(hideTimer); labels(); });
+      v.addEventListener("seeking", function () { if (has("is-ended") && v.currentTime < duration() - 0.25) { set("is-ended", false); labels(); } });
+      v.addEventListener("loadedmetadata", function () { seek.max = duration(); dur.textContent = fmt(duration()); paintSeek(); });
+      v.addEventListener("durationchange", function () { seek.max = duration(); dur.textContent = fmt(duration()); });
+      v.addEventListener("timeupdate", paintSeek);
+      v.addEventListener("progress", paintSeek);
+      v.addEventListener("volumechange", paintVol);
+      function loop() { if (!v.paused && !v.ended) { paintSeek(); (window.requestAnimationFrame || setTimeout)(loop, 250); } }
+
+      // If the browser cannot play the file with our controls, hand back the native ones.
+      function fallback() { pc.hidden = true; player.classList.remove("is-idle", "is-ended", "is-playing", "ui-hidden"); v.controls = true; }
+      v.addEventListener("error", fallback);
+      var src = v.querySelector("source"); if (src) src.addEventListener("error", fallback);
+
+      // Tap/click on the picture: play or pause, never a center icon. On touch, a tap while the
+      // controls are hidden only brings them back (so you can reach seek without stopping the film).
+      player.addEventListener("pointerdown", function (e) { lastPointer = e.pointerType || "mouse"; lastKeyboard = false; }, true);
+      v.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (lastPointer !== "mouse" && has("ui-hidden")) { showUI(); return; }
+        toggle(); showUI();
+      });
+      v.addEventListener("dblclick", function (e) { if (lastPointer === "mouse") { e.preventDefault(); toggleFs(); } });
+      player.addEventListener("mousemove", function () { if (lastPointer === "mouse") showUI(); });
+      pc.addEventListener("pointerdown", showUI);
+      pc.addEventListener("focusin", showUI);
+
+      bPlay.addEventListener("click", function () { toggle(); showUI(); });
+      bMute.addEventListener("click", function () { if (v.muted || v.volume === 0) { v.muted = false; if (v.volume === 0) v.volume = 0.6; } else v.muted = true; showUI(); });
+      vol.addEventListener("input", function () { v.volume = parseFloat(vol.value); v.muted = v.volume === 0; showUI(); });
+      seek.addEventListener("input", function () { dragging = true; var x = parseFloat(seek.value); if (v.fastSeek && has("is-playing")) v.fastSeek(x); else v.currentTime = x; paintSeek(); showUI(); });
+      seek.addEventListener("change", function () { v.currentTime = parseFloat(seek.value); dragging = false; paintSeek(); showUI(); });
+      seek.addEventListener("pointerup", function () { dragging = false; });
+
+      // Fullscreen on the wrapper so the phone's own video overlay never appears. iPhone Safari cannot
+      // put a <div> in fullscreen, so there it fills the window instead (the video's own webkitEnterFullscreen is not used).
+      function enterFs() {
+        var r = player.requestFullscreen ? player.requestFullscreen({ navigationUI: "hide" }) : player.webkitRequestFullscreen ? player.webkitRequestFullscreen() : null;
+        if (player.requestFullscreen || player.webkitRequestFullscreen) {
+          if (r && r.then) r.then(lockLandscape, pseudoOn); else lockLandscape();
+        } else { pseudoOn(); }
+      }
+      function exitFs() {
+        if (has("is-pseudo-fs")) { pseudoOff(); return; }
+        try { screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); } catch (e) {}
+        var r = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen ? document.webkitExitFullscreen() : null;
+        if (r && r.catch) r.catch(function () {});
+      }
+      function toggleFs() { if (isFs()) exitFs(); else enterFs(); showUI(); }
+      function lockLandscape() { try { if (screen.orientation && screen.orientation.lock && window.matchMedia("(hover:none)").matches) screen.orientation.lock("landscape").catch(function () {}); } catch (e) {} }
+      function pseudoOn() { set("is-pseudo-fs", true); set("is-fs", true); root.classList.add("mh-noscroll"); labels(); }
+      function pseudoOff() { set("is-pseudo-fs", false); set("is-fs", false); root.classList.remove("mh-noscroll"); labels(); }
+      function fsChange() { set("is-fs", isFs()); labels(); showUI(); }
+      document.addEventListener("fullscreenchange", fsChange);
+      document.addEventListener("webkitfullscreenchange", fsChange);
+      bFs.addEventListener("click", toggleFs);
+
+      // Keyboard: space/k play-pause, f fullscreen, m mute, arrows seek 5 s / volume.
+      document.addEventListener("keydown", function (e) {
+        if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+        var tg = e.target, inPlayer = player.contains(tg);
+        if (!inPlayer && tg !== document.body && tg !== root) return;
+        if (!inPlayer) { var r = player.getBoundingClientRect(); if (r.bottom < 0 || r.top > window.innerHeight) return; }
+        var k = e.key, tag = tg.tagName;
+        if ((k === " " || k === "Enter") && tag === "BUTTON") return;
+        if (tag === "INPUT" && /^Arrow|^Home$|^End$|^Page/.test(k)) { lastKeyboard = true; showUI(); return; }
+        var hit = true;
+        if (k === " " || k === "k" || k === "K") toggle();
+        else if (k === "f" || k === "F") toggleFs();
+        else if (k === "m" || k === "M") bMute.click();
+        else if (k === "ArrowRight") v.currentTime = Math.min(duration(), v.currentTime + 5);
+        else if (k === "ArrowLeft") v.currentTime = Math.max(0, v.currentTime - 5);
+        else if (k === "ArrowUp" && inPlayer) { v.muted = false; v.volume = Math.min(1, Math.round((v.volume + 0.1) * 10) / 10); }
+        else if (k === "ArrowDown" && inPlayer) v.volume = Math.max(0, Math.round((v.volume - 0.1) * 10) / 10);
+        else if (k === "Escape" && has("is-pseudo-fs")) pseudoOff();
+        else hit = false;
+        if (hit) { e.preventDefault(); lastKeyboard = true; showUI(); }
+      });
+
+      // Follow the SV/EN switch for every label.
+      if (window.MutationObserver) new MutationObserver(labels).observe(root, { attributes: true, attributeFilter: ["lang"] });
+      if (v.readyState >= 1) { seek.max = duration(); dur.textContent = fmt(duration()); }
+      labels();
+      window.__filmPlayer = { ready: true };
     })();
   </script>
 </body>
