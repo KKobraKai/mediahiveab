@@ -1,0 +1,9 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Nybom;Kai;;;
+FN:Kai Nybom
+ORG:Mediahive AB
+EMAIL;TYPE=INTERNET,WORK:kai@mediahiveab.com
+TEL;TYPE=CELL,VOICE:+46729820484
+URL:https://mediahiveab.com
+END:VCARD
