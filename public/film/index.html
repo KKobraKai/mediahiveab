@@ -246,11 +246,11 @@
           <span class="sv">En kortfilm av Mediahive om hur AI kan hjälpa dig där du är: i ditt eget arbete, med dina egna verktyg, ett steg i taget.</span>
           <span class="en">A short film by Mediahive about how AI can help you where you are: in your own work, with the tools you already have, one step at a time.</span>
         </p>
-        <p class="note"><span class="sv">Filmen är på engelska · 4:02</span><span class="en">In English · 4:02</span></p>
+        <p class="note"><span class="sv">Engelskt tal med svensk text · 4:02</span><span class="en">In English · 4:02</span></p>
         <div class="player" id="player">
           <video id="film" controls playsinline webkit-playsinline preload="metadata" poster="/film/ai-where-you-are-poster.jpg" width="1280" height="720">
-            <source src="/film/ai-where-you-are.mp4" type="video/mp4">
-            <p><a href="/film/ai-where-you-are.mp4">AI Where You Are (MP4)</a></p>
+            <source src="/film/ai-where-you-are-sv.mp4" type="video/mp4" data-sv="/film/ai-where-you-are-sv.mp4" data-en="/film/ai-where-you-are.mp4">
+            <p><a href="/film/ai-where-you-are-sv.mp4">AI Where You Are (MP4)</a></p>
           </video>
           <div class="pc-shade" aria-hidden="true"></div>
           <div class="pc" id="pc" role="group" aria-label="Filmspelare" hidden>
@@ -306,7 +306,7 @@
           <h2><span class="sv">Filmer från Mediahive</span><span class="en">Films from Mediahive</span></h2>
         </div>
         <ul class="films">
-          <li><a href="#film-top">AI Where You Are</a><span class="meta">2026 · 4:02 · <span class="sv">engelska</span><span class="en">English</span></span></li>
+          <li><a href="#film-top">AI Where You Are</a><span class="meta">2026 · 4:02 · <span class="sv">engelska, svensk text</span><span class="en">English</span></span></li>
         </ul>
       </div>
     </section>
@@ -501,8 +501,27 @@
         if (hit) { e.preventDefault(); lastKeyboard = true; showUI(); }
       });
 
+      // SV plays the Swedish-subtitled file, EN the English one. Keeps position and play state on a switch.
+      function syncSrc() {
+        if (!src) return;
+        var want = src.getAttribute(root.getAttribute("lang") === "en" ? "data-en" : "data-sv");
+        if (!want || src.getAttribute("src") === want) return;
+        var at = v.currentTime || 0, wasPlaying = !v.paused && !v.ended;
+        src.setAttribute("src", want);
+        var a = v.querySelector("p a"); if (a) a.setAttribute("href", want);
+        v.load();
+        set("is-playing", false);
+        if (at > 0) v.addEventListener("loadedmetadata", function once() {
+          v.removeEventListener("loadedmetadata", once);
+          try { v.currentTime = Math.min(at, duration()); } catch (e) {}
+          if (wasPlaying) play();
+        });
+        labels();
+      }
+      syncSrc();
+
       // Follow the SV/EN switch for every label.
-      if (window.MutationObserver) new MutationObserver(labels).observe(root, { attributes: true, attributeFilter: ["lang"] });
+      if (window.MutationObserver) new MutationObserver(function () { syncSrc(); labels(); }).observe(root, { attributes: true, attributeFilter: ["lang"] });
       if (v.readyState >= 1) { seek.max = duration(); dur.textContent = fmt(duration()); }
       labels();
       window.__filmPlayer = { ready: true };
