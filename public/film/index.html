@@ -249,7 +249,7 @@
         <p class="note"><span class="sv">Engelskt tal med svensk text · 4:02</span><span class="en">In English · 4:02</span></p>
         <div class="player" id="player">
           <video id="film" controls playsinline webkit-playsinline preload="metadata" poster="/film/ai-where-you-are-poster.jpg" width="1280" height="720">
-            <source src="/film/ai-where-you-are-sv.mp4" type="video/mp4" data-sv="/film/ai-where-you-are-sv.mp4" data-en="/film/ai-where-you-are.mp4">
+            <source src="/film/ai-where-you-are-sv.mp4" type="video/mp4" data-sv="/film/ai-where-you-are-sv.mp4" data-sv-hd="https://media.mediahiveab.com/ai-where-you-are-v6-sv-1080p.mp4" data-en="/film/ai-where-you-are.mp4">
             <p><a href="/film/ai-where-you-are-sv.mp4">AI Where You Are (MP4)</a></p>
           </video>
           <div class="pc-shade" aria-hidden="true"></div>
@@ -434,7 +434,12 @@
       // If the browser cannot play the file with our controls, hand back the native ones.
       function fallback() { pc.hidden = true; player.classList.remove("is-idle", "is-ended", "is-playing", "ui-hidden"); v.controls = true; }
       v.addEventListener("error", fallback);
-      var src = v.querySelector("source"); if (src) src.addEventListener("error", fallback);
+      var hdFailed = false;
+      var src = v.querySelector("source"); if (src) src.addEventListener("error", function () {
+        // If the 1080p copy cannot load, drop back to the 720p copy on this site before giving up.
+        if (!hdFailed && src.getAttribute("src") === src.getAttribute("data-sv-hd")) { hdFailed = true; src.setAttribute("src", src.getAttribute("data-sv")); v.load(); return; }
+        fallback();
+      });
 
       // Tap/click on the picture: play or pause, never a center icon. On touch, a tap while the
       // controls are hidden only brings them back (so you can reach seek without stopping the film).
@@ -505,6 +510,8 @@
       function syncSrc() {
         if (!src) return;
         var want = src.getAttribute(root.getAttribute("lang") === "en" ? "data-en" : "data-sv");
+        // Large screens (laptop, projector) get the 1080p Swedish copy from R2; phones keep the light 720p copy.
+        if (want && root.getAttribute("lang") !== "en" && !hdFailed && src.getAttribute("data-sv-hd") && window.matchMedia && window.matchMedia("(min-width: 900px)").matches) want = src.getAttribute("data-sv-hd");
         if (!want || src.getAttribute("src") === want) return;
         var at = v.currentTime || 0, wasPlaying = !v.paused && !v.ended;
         src.setAttribute("src", want);
