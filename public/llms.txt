@@ -16,6 +16,7 @@
 - Custom AI tools and web apps built for one business's workflow.
 - Bot-to-bot communication and system integration: connecting your systems and assistants so they can receive, understand and answer requests from other bots, safely and with the owner's approval.
 - Knowledge-Centered AI Support (KCS): solve it once, reuse the answer; shared knowledge base for people and AI assistants. https://mediahiveab.com/kcs/
+- AI apprentices: a small AI trained for one job in a business, with a larger AI as its teacher; it asks when unsure and the owner approves anything binding. https://mediahiveab.com/ai-larlingar/
 - AI advisory and workshops: what is worth building and what to skip.
 
 ## How we work
